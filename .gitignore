@@ -1,0 +1,39 @@
+# Databases
+*.db
+*.sqlite3
+
+# Python caches and envs
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+env/
+venv/
+.venv/
+pip-log.txt
+pip-delete-this-directory.txt
+
+# Android build outputs and caches
+.gradle/
+.idea/
+build/
+LeadGuru_Android/build/
+LeadGuru_Android/app/build/
+LeadGuru_Android/.gradle/
+LeadGuru_Android/.idea/
+local.properties
+
+# Application packages / Binaries
+*.apk
+*.aab
+*.zip
+*.tar.gz
+
+# Logs
+*.log
+build_log.txt
+
+# Editor settings
+.vscode/
+.DS_Store

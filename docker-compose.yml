@@ -1,0 +1,24 @@
+version: '3.8'
+
+services:
+  # FastAPI Backend
+  backend:
+    build: 
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./backend/leadguru.db:/app/leadguru.db
+    restart: always
+    environment:
+      - PYTHONUNBUFFERED=1
+
+  # Static Frontend (Nginx)
+  frontend:
+    image: nginx:alpine
+    ports:
+      - "80:80"
+    volumes:
+      - ./frontend:/usr/share/nginx/html
+    restart: always

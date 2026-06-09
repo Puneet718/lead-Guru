@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>LeadGuru | WhatsApp CRM</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css?v=2">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        // Restrict access if no valid token
+        if (!localStorage.getItem('token')) {
+            window.location.href = 'login.html';
+        }
+    </script>
+</head>
+<body class="dark">
+    <nav class="sidebar">
+        <div class="logo">
+            <span class="logo-icon">🎯</span>
+            <span class="logo-text">LeadGuru</span>
+        </div>
+        <ul class="nav-links">
+            <li class="active" data-page="dashboard"><span class="icon">📊</span> <span class="nav-label">Dashboard</span></li>
+            <li data-page="leads"><span class="icon">👥</span> <span class="nav-label">Leads</span></li>
+            <li data-page="students"><span class="icon">🎓</span> <span class="nav-label">Students</span></li>
+            <li data-page="automation"><span class="icon">🤖</span> <span class="nav-label">Automation</span></li>
+            <li data-page="broadcast"><span class="icon">📢</span> <span class="nav-label">Broadcast</span></li>
+            <li data-page="settings"><span class="icon">⚙️</span> <span class="nav-label">Settings</span></li>
+        </ul>
+        <div class="nav-section">
+            <div class="nav-header">Settings</div>
+            <a href="#" class="nav-item" onclick="loadSettingsView()">
+                <span>⚙️</span> Institute Configuration
+            </a>
+            <a href="#" class="nav-item" onclick="loadUsersView()">
+                <span>👥</span> Staff Members
+            </a>
+        </div>
+        <div class="user-profile">
+            <div class="avatar">PK</div>
+            <div class="user-info">
+                <span class="user-name">Puneet Institute</span>
+                <span class="user-plan">Premium</span>
+            </div>
+        </div>
+    </nav>
+
+    <main class="content">
+        <header>
+            <h1 id="page-title">Dashboard</h1>
+            <div class="header-actions">
+                <button class="btn btn-secondary sync-btn" onclick="syncWhatsApp()">Sync WhatsApp</button>
+                <button class="btn btn-primary" onclick="showAddStudentModal()">+ Enroll Student</button>
+            </div>
+        </header>
+
+        <div id="main-view">
+            <!-- Dynamic content -->
+        </div>
+    </main>
+
+    <!-- Simple Modal for Adding Student -->
+    <div id="student-modal" class="modal hidden">
+        <div class="modal-content card">
+            <h2>Add New Student</h2>
+            <form id="student-form">
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" id="s-name" required placeholder="Student Name">
+                </div>
+                <div class="form-group">
+                    <label>WhatsApp Number</label>
+                    <input type="text" id="s-phone" required placeholder="+91...">
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-secondary" onclick="hideModal()">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Enroll Now</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="core_v2.js?v=4"></script>
+</body>
+</html>

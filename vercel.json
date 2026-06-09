@@ -1,0 +1,16 @@
+{
+  "version": 2,
+  "builds": [
+    { "src": "main.py", "use": "@vercel/python" }
+  ],
+  "routes": [
+    {
+      "src": "/(login|register|users|dashboard|leads|sequences|students|settings|sync|broadcast|webhook)(.*)",
+      "dest": "/main.py"
+    },
+    { "src": "/(.*\\.js)",   "dest": "/$1" },
+    { "src": "/(.*\\.css)",  "dest": "/$1" },
+    { "src": "/(.*\\.html)", "dest": "/$1" },
+    { "src": "/",            "dest": "/index.html" }
+  ]
+}
